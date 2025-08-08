@@ -9,7 +9,9 @@ This document defines the trigger rules for generating and sending notifications
 | # | Event                          | Triggered by | Target  | Condition                                 | Notification Type | Message                                                    | Delivery Method     | Action Link     | Priority |
 |---|--------------------------------|---------------|---------|-------------------------------------------|--------------------|-------------------------------------------------------------|----------------------|------------------|----------|
 | 1 | Investor Saves a Startup Profile | Investor      | Startup | Investor adds startup to their saved list | `startup_saved`    | “Investor [Investor Name] started following your startup.” | In-app, Email        | Dashboard        | High     |
-| 2 | Investor Sends Direct Message    | Investor      | Startup | Investor sends a direct message to startup| `message_received` | “Investor [Investor Name] sent you a message.”             | In-app, Email        | Message thread   | High     |
+| 2 | Investor Follows a Project | Investor      | Startup | Investor follows a specific project | `project_followed`    | “Investor [Investor Name] started following your project [Project Title].” | In-app, Email        | Dashboard        | High     |
+| 3 | Investor Sends Direct Message    | Investor      | Startup | Investor sends a direct message to startup| `message_received` | “Investor [Investor Name] sent you a message.”             | In-app, Email        | Message thread   | High     |
+
 
 
 ## Startup-to-Investor Notification Triggers
@@ -37,6 +39,7 @@ Payloads may be stored using a JSON field (payload) in the database to allow dyn
 | Type | Description | Payload Fields |
 |------|-------------|-------------------|
 | `startup_saved` | Investor saved a startup profile | `id`, `timestamp`, `priority`, `triggered_by`, `target`, `message`, `action_link`, `delivery_methods`, `metadata` |
+| `project_followed` | Investor started following a specific project | `id`, `timestamp`, `priority`, `triggered_by`, `target`, `message`, `action_link`, `delivery_methods`, `metadata` |
 | `message_received` |A direct message sent by an investor to a startup | `id`, `timestamp`, `priority`, `triggered_by`, `target`, `message`, `action_link`, `delivery_methods`, `metadata`|
 | `project_updated` | Startup made significant updates to their project | `id`, `timestamp`, `priority`, `triggered_by`, `target`, `message`, `action_link`, `delivery_methods`, `metadata`|
 | `activity_summarized` | Weekly platform activity digest for user | `id`, `timestamp`, `priority`, `triggered_by`, `target`, `message`, `action_link`, `delivery_methods`, `metadata`|
@@ -81,5 +84,3 @@ The notification system respects user preferences for frequency and delivery met
 ---
 
 Users can configure their notification preferences in the **Account Settings > Notifications** section.
-
-
